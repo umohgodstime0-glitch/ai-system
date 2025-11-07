@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBolt | AI Learning Core</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f3ff;
+            --secondary: #9d4edd;
+            --accent: #ff00e6;
+            --danger: #ff0055;
+            --warning: #ffcc00;
+            --success: #00ff66;
+            --bg-dark: #0a0a15;
+            --bg-darker: #050510;
+            --bg-card: rgba(16, 16, 32, 0.7);
+            --text: #ffffff;
+            --text-dim: #a0a0c0;
+            --glow-primary: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 20px rgba(0, 243, 255, 0.5), 0 0 30px rgba(0, 243, 255, 0.3);
+            --glow-secondary: 0 0 10px rgba(157, 78, 221, 0.7), 0 0 20px rgba(157, 78, 221, 0.5), 0 0 30px rgba(157, 78, 221, 0.3);
+            --glow-accent: 0 0 10px rgba(255, 0, 230, 0.7), 0 0 20px rgba(255, 0, 230, 0.5), 0 0 30px rgba(255, 0, 230, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Exo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(157, 78, 221, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255, 0, 230, 0.03) 0%, transparent 30%);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Particles Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background-color: rgba(10, 10, 20, 0.8);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: var(--glow-primary);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow-primary);
+            animation: pulse 3s infinite alternate;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow-primary);
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: rgba(16, 16, 32, 0.8);
+            border-right: 1px solid rgba(0, 243, 255, 0.2);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-item:hover {
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        .sidebar-item.active {
+            background: rgba(0, 243, 255, 0.15);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .sidebar-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        /* AI Brain Dashboard */
+        .ai-brain-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-brain {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            position: relative;
+        }
+
+        .brain-node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(0, 243, 255, 0.1);
+            border: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--glow-primary);
+            animation: pulse 2s infinite;
+        }
+
+        .brain-node:hover {
+            transform: scale(1.2);
+            background: rgba(0, 243, 255, 0.2);
+        }
+
+        .brain-connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            transform-origin: 0 0;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), var(--glow-primary);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .card-content {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        /* Knowledge Graph */
+        .knowledge-graph {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .graph-node {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(0, 243, 255, 0.1);
+            border: 2px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--glow-primary);
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .graph-node:hover {
+            transform: scale(1.1);
+            background: rgba(0, 243, 255, 0.2);
+        }
+
+        .graph-connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            transform-origin: 0 0;
+        }
+
+        /* Heatmap */
+        .heatmap {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-top: 1rem;
+        }
+
+        .heatmap-cell {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .heatmap-cell::after {
+            content: attr(data-value);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.7rem;
+            color: white;
+        }
+
+        .heatmap-cell.weak {
+            background: var(--danger);
+            box-shadow: 0 0 5px rgba(255, 0, 85, 0.5);
+        }
+
+        .heatmap-cell.medium {
+            background: var(--warning);
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+        }
+
+        .heatmap-cell.strong {
+            background: var(--success);
+            box-shadow: 0 0 5px rgba(0, 255, 102, 0.5);
+        }
+
+        /* Progress Rings */
+        .progress-ring {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+        }
+
+        .progress-ring-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+
+        .progress-ring-fill {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 339.292;
+            stroke-dashoffset: 339.292;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .progress-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .progress-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* Charts */
+        .chart-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            height: 200px;
+            padding: 1rem 0;
+        }
+
+        .bar-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bar {
+            width: 30px;
+            background: linear-gradient(to top, var(--primary), var(--secondary));
+            border-radius: 4px 4px 0 0;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .bar-label {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--glow-primary);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .ai-assistant:hover {
+            transform: scale(1.1);
+        }
+
+        .ai-assistant.active {
+            width: 350px;
+            height: 450px;
+            border-radius: 12px;
+        }
+
+        .ai-chat {
+            display: none;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            flex-direction: column;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .ai-assistant.active .ai-chat {
+            display: flex;
+        }
+
+        .ai-header {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .ai-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-title {
+            font-weight: 600;
+        }
+
+        .ai-status {
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        .ai-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            line-height: 1.4;
+        }
+
+        .message-ai {
+            align-self: flex-start;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .message-user {
+            align-self: flex-end;
+            background: rgba(255, 0, 230, 0.1);
+            border: 1px solid rgba(255, 0, 230, 0.2);
+        }
+
+        .ai-input {
+            padding: 1rem;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .ai-input-field {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            color: var(--text);
+            outline: none;
+        }
+
+        .ai-input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        .ai-send {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            color: white;
+        }
+
+        /* Learning Path */
+        .learning-path {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .path-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .path-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--bg-dark);
+        }
+
+        .path-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 243, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 243, 255, 0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes brainPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 200px;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 1rem;
+            }
+            
+            .sidebar-section {
+                margin-bottom: 0;
+                margin-right: 1.5rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .ai-assistant.active {
+                width: 300px;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L13.09 8.26L20 9.27L15 14.14L16.18 21.02L12 17.77L7.82 21.02L9 14.14L4 9.27L10.91 8.26L12 2Z" fill="white"/>
+                </svg>
+            </div>
+            <div class="logo-text">StudyBolt AI</div>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="#" class="nav-link active" data-page="dashboard">AI Brain</a>
+            <a href="#" class="nav-link" data-page="knowledge">Knowledge Graph</a>
+            <a href="#" class="nav-link" data-page="path">Learning Path</a>
+            <a href="#" class="nav-link" data-page="analytics">Analytics</a>
+            <a href="#" class="nav-link" data-page="coach">AI Coach</a>
+        </nav>
+        
+        <div class="user-profile">
+            <div class="avatar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="white"/>
+                </svg>
+            </div>
+            <div>Alex Chen</div>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">AI Systems</div>
+                <div class="sidebar-item active" data-page="dashboard">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="#00f3ff"/>
+                        </svg>
+                    </div>
+                    <span>AI Brain Dashboard</span>
+                </div>
+                <div class="sidebar-item" data-page="knowledge">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Knowledge Graph</span>
+                </div>
+                <div class="sidebar-item" data-page="path">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Learning Path</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">AI Tools</div>
+                <div class="sidebar-item" data-page="analytics">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 6L18 4V18C18 19.1 18.9 20 20 20C21.1 20 22 19.1 22 18C22 16.9 21.1 16 20 16C19.82 16 19.65 16.03 19.49 16.08L17 13.9V4C17 2.9 16.1 2 15 2H5C3.9 2 3 2.9 3 4V20C3 21.1 3.9 22 5 22H15C16.1 22 17 21.1 17 20V9.48L15 11.48V20H5V4H15V6H16Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Advanced Analytics</span>
+                </div>
+                <div class="sidebar-item" data-page="coach">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 1L15.09 7.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 7.26L12 1Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>AI Coach</span>
+                </div>
+                <div class="sidebar-item" id="voiceTutorBtn">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 14C13.66 14 15 12.66 15 11V5C15 3.34 13.66 2 12 2C10.34 2 9 3.34 9 5V11C9 12.66 10.34 14 12 14ZM17.91 11C17.42 11 17 11.42 17 11.91C17 15.91 14.21 19.24 10.5 19.87V21C10.5 21.55 10.95 22 11.5 22H12.5C13.05 22 13.5 21.55 13.5 21V19.87C9.79 19.24 7 15.91 7 11.91C7 11.42 6.58 11 6.09 11H6C5.45 11 5 11.45 5 12C5 16.97 9.03 21 14 21C18.97 21 23 16.97 23 12C23 11.45 22.55 11 22 11H17.91Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Voice Tutor</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-title">AI Settings</div>
+                <div class="sidebar-item" id="aiSettingsBtn">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19.14 12.94C19.18 12.64 19.2 12.33 19.2 12C19.2 11.67 19.18 11.36 19.14 11.06L21.16 9.44C21.36 9.28 21.41 9 21.29 8.78L19.39 5.34C19.27 5.12 19 5.04 18.78 5.12L16.38 6.16C15.91 5.85 15.4 5.6 14.85 5.43L14.5 2.88C14.47 2.65 14.28 2.48 14.05 2.48H9.95C9.72 2.48 9.53 2.65 9.5 2.88L9.15 5.43C8.6 5.6 8.09 5.85 7.62 6.16L5.22 5.12C5 5.04 4.73 5.12 4.61 5.34L2.71 8.78C2.59 9 2.64 9.28 2.84 9.44L4.86 11.06C4.82 11.36 4.8 11.67 4.8 12C4.8 12.33 4.82 12.64 4.86 12.94L2.84 14.56C2.64 14.72 2.59 15 2.71 15.22L4.61 18.66C4.73 18.88 5 18.96 5.22 18.88L7.62 17.84C8.09 18.15 8.6 18.4 9.15 18.57L9.5 21.12C9.53 21.35 9.72 21.52 9.95 21.52H14.05C14.28 21.52 14.47 21.35 14.5 21.12L14.85 18.57C15.4 18.4 15.91 18.15 16.38 17.84L18.78 18.88C19 18.96 19.27 18.88 19.39 18.66L21.29 15.22C21.41 15 21.36 14.72 21.16 14.56L19.14 12.94ZM12 15.6C10.02 15.6 8.4 13.98 8.4 12C8.4 10.02 10.02 8.4 12 8.4C13.98 8.4 15.6 10.02 15.6 12C15.6 13.98 13.98 15.6 12 15.6Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>AI Settings</span>
+                </div>
+                <div class="sidebar-item" id="downloadReportBtn">
+                    <div class="sidebar-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9H15V3H9V9H5L12 16L19 9ZM5 18V20H19V18H5Z" fill="#a0a0c0"/>
+                        </svg>
+                    </div>
+                    <span>Download Report</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- AI Brain Dashboard -->
+            <div class="page active" id="dashboard-page">
+                <div class="content-header">
+                    <h1 class="page-title">AI Learning Brain</h1>
+                    <button class="btn btn-primary" id="refreshAiBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4C7.58 4 4 7.58 4 12C4 16.42 7.58 20 12 20C15.73 20 18.84 17.45 19.73 14H17.65C16.83 16.33 14.61 18 12 18C8.69 18 6 15.31 6 12C6 8.69 8.69 6 12 6C13.66 6 15.14 6.69 16.22 7.78L13 11H20V4L17.65 6.35Z" fill="white"/>
+                        </svg>
+                        Refresh AI Analysis
+                    </button>
+                </div>
+                
+                <div class="ai-brain-container">
+                    <div class="ai-brain" id="aiBrain">
+                        <!-- AI Brain nodes and connections will be dynamically generated -->
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Knowledge Mastery</div>
+                            <div class="card-value">78%</div>
+                        </div>
+                        <div class="card-content">
+                            Overall understanding of learned concepts
+                        </div>
+                        <div class="progress-ring">
+                            <svg class="progress-ring-svg">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+                                <circle class="progress-ring-fill" cx="60" cy="60" r="54"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <div class="progress-value">78%</div>
+                                <div class="progress-label">Mastery</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Weakness Detector</div>
+                            <div class="card-value">3 Areas</div>
+                        </div>
+                        <div class="card-content">
+                            Topics needing improvement:
+                            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                <li>Quantum Physics</li>
+                                <li>Organic Chemistry</li>
+                                <li>Calculus Integration</li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-outline" style="margin-top: 1rem;">View Weakness Analysis</button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">AI Predictions</div>
+                            <div class="card-value">92% Accuracy</div>
+                        </div>
+                        <div class="card-content">
+                            Next likely struggle: Thermodynamics
+                            <div style="margin-top: 1rem;">
+                                <div class="heatmap">
+                                    <!-- Heatmap cells will be dynamically generated -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Memory Strength</div>
+                            <div class="card-value">64%</div>
+                        </div>
+                        <div class="card-content">
+                            Retention level of learned material
+                        </div>
+                        <div class="progress-ring">
+                            <svg class="progress-ring-svg">
+                                <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+                                <circle class="progress-ring-fill" cx="60" cy="60" r="54"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <div class="progress-value">64%</div>
+                                <div class="progress-label">Retention</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h2 class="chart-title">Learning Performance Over Time</h2>
+                    <div class="bar-chart" id="performanceChart">
+                        <!-- Bars will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Knowledge Graph Page -->
+            <div class="page" id="knowledge-page">
+                <div class="content-header">
+                    <h1 class="page-title">Knowledge Graph Builder</h1>
+                    <button class="btn btn-primary" id="generateGraphBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM9 17H7V10H9V17ZM13 17H11V7H13V17ZM17 17H15V13H17V17Z" fill="white"/>
+                        </svg>
+                        Generate New Graph
+                    </button>
+                </div>
+                
+                <div class="knowledge-graph" id="knowledgeGraph">
+                    <!-- Knowledge graph nodes and connections will be dynamically generated -->
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Topic Mastery Heatmap</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Red = weak, Green = strong understanding</p>
+                            <div class="heatmap" id="topicHeatmap">
+                                <!-- Heatmap cells will be dynamically generated -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Cross-Subject Patterns</div>
+                        </div>
+                        <div class="card-content">
+                            <p>AI has detected similar struggle patterns in:</p>
+                            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                <li>Mathematics & Physics</li>
+                                <li>Chemistry & Biology</li>
+                            </ul>
+                            <button class="btn btn-outline" style="margin-top: 1rem;">View Pattern Analysis</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Learning Path Page -->
+            <div class="page" id="path-page">
+                <div class="content-header">
+                    <h1 class="page-title">AI Personal Learning Path</h1>
+                    <button class="btn btn-primary" id="generatePathBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM9 17H7V10H9V17ZM13 17H11V7H13V17ZM17 17H15V13H17V17Z" fill="white"/>
+                        </svg>
+                        Generate New Path
+                    </button>
+                </div>
+                
+                <div class="learning-path">
+                    <h2>Your Personalized Learning Journey</h2>
+                    <p style="margin: 1rem 0; color: var(--text-dim);">AI has created this path based on your performance, goals, and learning style.</p>
+                    
+                    <div class="path-steps">
+                        <div class="path-step">
+                            <div class="step-number">1</div>
+                            <div>
+                                <div style="font-weight: 600;">Review Algebra Fundamentals</div>
+                                <div style="font-size: 0.9rem; color: var(--text-dim);">30 minutes • Due: Today</div>
+                            </div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">2</div>
+                            <div>
+                                <div style="font-weight: 600;">Practice Calculus Problems</div>
+                                <div style="font-size: 0.9rem; color: var(--text-dim);">45 minutes • Due: Tomorrow</div>
+                            </div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">3</div>
+                            <div>
+                                <div style="font-weight: 600;">Physics: Newton's Laws</div>
+                                <div style="font-size: 0.9rem; color: var(--text-dim);">60 minutes • Due: In 2 days</div>
+                            </div>
+                        </div>
+                        <div class="path-step">
+                            <div class="step-number">4</div>
+                            <div>
+                                <div style="font-weight: 600;">Chemistry: Periodic Table</div>
+                                <div style="font-size: 0.9rem; color: var(--text-dim);">40 minutes • Due: In 3 days</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="path-actions">
+                        <button class="btn btn-primary">Accept Path</button>
+                        <button class="btn btn-outline">Change Path</button>
+                        <button class="btn btn-outline">Skip Lesson</button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">AI Goal Setter</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Weekly learning goals completion:</p>
+                            <div class="progress-ring" style="margin: 1rem auto;">
+                                <svg class="progress-ring-svg">
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+                                    <circle class="progress-ring-fill" cx="60" cy="60" r="54"></circle>
+                                </svg>
+                                <div class="progress-text">
+                                    <div class="progress-value">65%</div>
+                                    <div class="progress-label">Complete</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" style="width: 100%;">Set New Goals</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Adaptive Difficulty</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Current difficulty level: <strong>Medium</strong></p>
+                            <p>Based on your performance, AI suggests:</p>
+                            <div style="margin-top: 1rem;">
+                                <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.5rem;">Increase Difficulty</button>
+                                <button class="btn btn-outline" style="width: 100%;">Decrease Difficulty</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Analytics Page -->
+            <div class="page" id="analytics-page">
+                <div class="content-header">
+                    <h1 class="page-title">Advanced AI Analytics</h1>
+                    <button class="btn btn-primary" id="downloadAnalyticsBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 9H15V3H9V9H5L12 16L19 9ZM5 18V20H19V18H5Z" fill="white"/>
+                        </svg>
+                        Download Report
+                    </button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Behavior Pattern AI</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Study habit analysis:</p>
+                            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                <li>Most productive: 2-5 PM</li>
+                                <li>Distraction peaks: 7-9 PM</li>
+                                <li>Optimal study duration: 45 min sessions</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Predictive Learning Clock</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Best time for learning based on your patterns:</p>
+                            <div style="text-align: center; margin: 1rem 0; font-size: 2rem; font-weight: 700; color: var(--primary);">
+                                2:00 PM
+                            </div>
+                            <p style="text-align: center; color: var(--text-dim);">Peak cognitive performance time</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Study Fatigue Meter</div>
+                            <div class="card-value">Medium</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Current mental fatigue level</p>
+                            <div class="progress-ring">
+                                <svg class="progress-ring-svg">
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="54"></circle>
+                                    <circle class="progress-ring-fill" cx="60" cy="60" r="54"></circle>
+                                </svg>
+                                <div class="progress-text">
+                                    <div class="progress-value">62%</div>
+                                    <div class="progress-label">Fatigue</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Knowledge Decay Predictor</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Topics needing revision soon:</p>
+                            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                <li>Algebra (in 3 days)</li>
+                                <li>Chemistry (in 5 days)</li>
+                                <li>Physics (in 2 days)</li>
+                            </ul>
+                            <button class="btn btn-outline" style="margin-top: 1rem;">Schedule Revisions</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h2 class="chart-title">Sleep vs Study Correlation</h2>
+                    <div class="bar-chart" id="sleepStudyChart">
+                        <!-- Bars will be dynamically generated -->
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h2 class="chart-title">Daily Improvement Tracker</h2>
+                    <div class="bar-chart" id="improvementChart">
+                        <!-- Bars will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Coach Page -->
+            <div class="page" id="coach-page">
+                <div class="content-header">
+                    <h1 class="page-title">AI Study Coach</h1>
+                    <button class="btn btn-primary" id="boostLearningBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 3H11V11H3V13H11V21H13V13H21V11H13V3Z" fill="white"/>
+                        </svg>
+                        Boost Learning
+                    </button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Smart Hint Engine</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Hint usage this week: 3/10</p>
+                            <p>AI suggests using hints more strategically</p>
+                            <button class="btn btn-outline" style="margin-top: 1rem;">Request Hint</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Confidence-Based Quiz</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Measure your true vs perceived knowledge</p>
+                            <div style="margin: 1rem 0;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Actual Knowledge:</span>
+                                    <span>78%</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span>Confidence Level:</span>
+                                    <span>85%</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline" style="width: 100%;">Start Confidence Quiz</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">AI Error Analyzer</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Recent error patterns detected:</p>
+                            <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                <li>Calculation mistakes</li>
+                                <li>Concept confusion</li>
+                                <li>Reading comprehension</li>
+                            </ul>
+                            <button class="btn btn-outline" style="margin-top: 1rem;">View Error Analysis</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <div class="card-title">Score Recovery System</div>
+                        </div>
+                        <div class="card-content">
+                            <p>Actions to raise your grades:</p>
+                            <ol style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                                <li>Focus on weak topics</li>
+                                <li>Practice daily for 30 min</li>
+                                <li>Use AI explanations</li>
+                            </ol>
+                            <button class="btn btn-outline" style="margin-top: 1rem;">Start Recovery Plan</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h2 class="chart-title">AI Coach Motivation</h2>
+                    <div class="card-content">
+                        <p style="text-align: center; font-size: 1.2rem; margin-bottom: 1rem;">"You're making great progress! Keep up the consistent work and you'll master these concepts soon."</p>
+                        <div style="text-align: center;">
+                            <button class="btn btn-primary" id="playMotivationBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8 5V19L19 12L8 5Z" fill="white"/>
+                                </svg>
+                                Play Motivational Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- AI Assistant -->
+    <div class="ai-assistant" id="aiAssistant">
+        <div class="ai-chat">
+            <div class="ai-header">
+                <div class="ai-avatar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" fill="white"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="ai-title">StudyBolt AI</div>
+                    <div class="ai-status">Online</div>
+                </div>
+            </div>
+            <div class="ai-messages" id="aiMessages">
+                <div class="message message-ai">
+                    Hello! I'm your AI learning assistant. I can help explain concepts, analyze your progress, and suggest improvements.
+                </div>
+            </div>
+            <div class="ai-input">
+                <input type="text" class="ai-input-field" id="aiInput" placeholder="Ask me anything about your learning...">
+                <button class="ai-send" id="aiSendBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="white"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Application State
+        const state = {
+            currentPage: 'dashboard',
+            aiBrain: {
+                nodes: [
+                    { id: 1, name: 'Mathematics', x: 50, y: 50, strength: 0.8 },
+                    { id: 2, name: 'Physics', x: 30, y: 70, strength: 0.6 },
+                    { id: 3, name: 'Chemistry', x: 70, y: 70, strength: 0.7 },
+                    { id: 4, name: 'Biology', x: 50, y: 90, strength: 0.9 },
+                    { id: 5, name: 'History', x: 20, y: 30, strength: 0.5 },
+                    { id: 6, name: 'Literature', x: 80, y: 30, strength: 0.8 }
+                ],
+                connections: [
+                    { from: 1, to: 2, strength: 0.7 },
+                    { from: 1, to: 3, strength: 0.6 },
+                    { from: 2, to: 4, strength: 0.8 },
+                    { from: 3, to: 4, strength: 0.9 },
+                    { from: 1, to: 5, strength: 0.4 },
+                    { from: 1, to: 6, strength: 0.5 }
+                ]
+            },
+            knowledgeGraph: {
+                nodes: [
+                    { id: 1, name: 'Algebra', x: 20, y: 20, mastery: 0.8 },
+                    { id: 2, name: 'Geometry', x: 40, y: 40, mastery: 0.7 },
+                    { id: 3, name: 'Calculus', x: 60, y: 20, mastery: 0.6 },
+                    { id: 4, name: 'Statistics', x: 80, y: 40, mastery: 0.9 },
+                    { id: 5, name: 'Trigonometry', x: 30, y: 60, mastery: 0.5 },
+                    { id: 6, name: 'Linear Algebra', x: 70, y: 60, mastery: 0.4 }
+                ],
+                connections: [
+                    { from: 1, to: 2, strength: 0.8 },
+                    { from: 1, to: 3, strength: 0.7 },
+                    { from: 2, to: 5, strength: 0.6 },
+                    { from: 3, to: 4, strength: 0.5 },
+                    { from: 3, to: 6, strength: 0.9 },
+                    { from: 4, to: 6, strength: 0.7 }
+                ]
+            },
+            topics: [
+                { name: 'Algebra', mastery: 0.8 },
+                { name: 'Geometry', mastery: 0.7 },
+                { name: 'Calculus', mastery: 0.6 },
+                { name: 'Statistics', mastery: 0.9 },
+                { name: 'Trigonometry', mastery: 0.5 },
+                { name: 'Physics', mastery: 0.6 },
+                { name: 'Chemistry', mastery: 0.7 },
+                { name: 'Biology', mastery: 0.9 },
+                { name: 'History', mastery: 0.5 },
+                { name: 'Literature', mastery: 0.8 }
+            ],
+            performanceData: [65, 72, 68, 75, 80, 78, 82, 85, 80, 78, 82, 85],
+            sleepStudyData: [7, 6, 8, 7, 6, 7, 8, 6, 7, 8, 7, 6],
+            improvementData: [5, 8, 6, 10, 7, 9, 12, 8, 11, 10, 9, 12],
+            aiMessages: JSON.parse(localStorage.getItem('ai_messages')) || [
+                { user: 'ai', message: 'Welcome to StudyBolt AI! I\'m here to help optimize your learning journey.' }
+            ]
+        };
+
+        // Initialize the application
+        function init() {
+            createParticles();
+            setupEventListeners();
+            renderAiBrain();
+            renderKnowledgeGraph();
+            loadCharts();
+            updateProgressRings();
+            loadHeatmaps();
+            loadAiMessages();
+        }
+
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random position
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                
+                particle.style.left = `${left}%`;
+                particle.style.top = `${top}%`;
+                
+                // Random size
+                const size = Math.random() * 3 + 1;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random animation delay
+                const delay = Math.random() * 15;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Render AI Brain visualization
+        function renderAiBrain() {
+            const aiBrain = document.getElementById('aiBrain');
+            aiBrain.innerHTML = '';
+            
+            // Create connections
+            state.aiBrain.connections.forEach(conn => {
+                const fromNode = state.aiBrain.nodes.find(n => n.id === conn.from);
+                const toNode = state.aiBrain.nodes.find(n => n.id === conn.to);
+                
+                if (fromNode && toNode) {
+                    const connection = document.createElement('div');
+                    connection.className = 'brain-connection';
+                    
+                    // Calculate position and rotation
+                    const x1 = fromNode.x * 6; // Scale to container
+                    const y1 = fromNode.y * 3;
+                    const x2 = toNode.x * 6;
+                    const y2 = toNode.y * 3;
+                    
+                    const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                    const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                    
+                    connection.style.width = `${length}px`;
+                    connection.style.left = `${x1}px`;
+                    connection.style.top = `${y1}px`;
+                    connection.style.transform = `rotate(${angle}deg)`;
+                    connection.style.opacity = conn.strength;
+                    
+                    aiBrain.appendChild(connection);
+                }
+            });
+            
+            // Create nodes
+            state.aiBrain.nodes.forEach(node => {
+                const nodeElement = document.createElement('div');
+                nodeElement.className = 'brain-node';
+                nodeElement.textContent = node.name.substring(0, 3);
+                nodeElement.title = node.name;
+                
+                nodeElement.style.left = `${node.x * 6}px`;
+                nodeElement.style.top = `${node.y * 3}px`;
+                nodeElement.style.background = `rgba(0, 243, 255, ${node.strength * 0.3})`;
+                nodeElement.style.borderColor = `rgba(0, 243, 255, ${node.strength})`;
+                nodeElement.style.boxShadow = `0 0 ${node.strength * 20}px rgba(0, 243, 255, ${node.strength * 0.7})`;
+                
+                nodeElement.addEventListener('click', () => {
+                    openTopic(node.name);
+                });
+                
+                aiBrain.appendChild(nodeElement);
+            });
+        }
+
+        // Render Knowledge Graph
+        function renderKnowledgeGraph() {
+            const knowledgeGraph = document.getElementById('knowledgeGraph');
+            knowledgeGraph.innerHTML = '';
+            
+            // Create connections
+            state.knowledgeGraph.connections.forEach(conn => {
+                const fromNode = state.knowledgeGraph.nodes.find(n => n.id === conn.from);
+                const toNode = state.knowledgeGraph.nodes.find(n => n.id === conn.to);
+                
+                if (fromNode && toNode) {
+                    const connection = document.createElement('div');
+                    connection.className = 'graph-connection';
+                    
+                    // Calculate position and rotation
+                    const x1 = fromNode.x * 8; // Scale to container
+                    const y1 = fromNode.y * 5;
+                    const x2 = toNode.x * 8;
+                    const y2 = toNode.y * 5;
+                    
+                    const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+                    const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                    
+                    connection.style.width = `${length}px`;
+                    connection.style.left = `${x1}px`;
+                    connection.style.top = `${y1}px`;
+                    connection.style.transform = `rotate(${angle}deg)`;
+                    connection.style.opacity = conn.strength;
+                    
+                    knowledgeGraph.appendChild(connection);
+                }
+            });
+            
+            // Create nodes
+            state.knowledgeGraph.nodes.forEach(node => {
+                const nodeElement = document.createElement('div');
+                nodeElement.className = 'graph-node';
+                nodeElement.innerHTML = `
+                    <div style="font-weight: 600;">${node.name}</div>
+                    <div style="font-size: 0.8rem; margin-top: 0.2rem;">${Math.round(node.mastery * 100)}%</div>
+                `;
+                
+                nodeElement.style.left = `${node.x * 8}px`;
+                nodeElement.style.top = `${node.y * 5}px`;
+                
+                // Color based on mastery
+                if (node.mastery >= 0.8) {
+                    nodeElement.style.background = 'rgba(0, 255, 102, 0.2)';
+                    nodeElement.style.borderColor = 'var(--success)';
+                } else if (node.mastery >= 0.6) {
+                    nodeElement.style.background = 'rgba(255, 204, 0, 0.2)';
+                    nodeElement.style.borderColor = 'var(--warning)';
+                } else {
+                    nodeElement.style.background = 'rgba(255, 0, 85, 0.2)';
+                    nodeElement.style.borderColor = 'var(--danger)';
+                }
+                
+                nodeElement.addEventListener('click', () => {
+                    openTopicDetails(node.name, node.mastery);
+                });
+                
+                knowledgeGraph.appendChild(nodeElement);
+            });
+        }
+
+        // Load charts with sample data
+        function loadCharts() {
+            // Performance Chart
+            const performanceChart = document.getElementById('performanceChart');
+            performanceChart.innerHTML = '';
+            
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            
+            months.forEach((month, index) => {
+                const barItem = document.createElement('div');
+                barItem.className = 'bar-item';
+                
+                const barHeight = state.performanceData[index];
+                
+                barItem.innerHTML = `
+                    <div class="bar" style="height: ${barHeight}%">
+                        <div class="bar-value">${state.performanceData[index]}%</div>
+                    </div>
+                    <div class="bar-label">${month}</div>
+                `;
+                
+                performanceChart.appendChild(barItem);
+            });
+            
+            // Sleep vs Study Chart
+            const sleepStudyChart = document.getElementById('sleepStudyChart');
+            sleepStudyChart.innerHTML = '';
+            
+            const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            
+            days.forEach((day, index) => {
+                const barItem = document.createElement('div');
+                barItem.className = 'bar-item';
+                
+                const barHeight = state.sleepStudyData[index] * 10;
+                
+                barItem.innerHTML = `
+                    <div class="bar" style="height: ${barHeight}%">
+                        <div class="bar-value">${state.sleepStudyData[index]}h</div>
+                    </div>
+                    <div class="bar-label">${day}</div>
+                `;
+                
+                sleepStudyChart.appendChild(barItem);
+            });
+            
+            // Improvement Chart
+            const improvementChart = document.getElementById('improvementChart');
+            improvementChart.innerHTML = '';
+            
+            days.forEach((day, index) => {
+                const barItem = document.createElement('div');
+                barItem.className = 'bar-item';
+                
+                const barHeight = state.improvementData[index] * 5;
+                
+                barItem.innerHTML = `
+                    <div class="bar" style="height: ${barHeight}%">
+                        <div class="bar-value">+${state.improvementData[index]}%</div>
+                    </div>
+                    <div class="bar-label">${day}</div>
+                `;
+                
+                improvementChart.appendChild(barItem);
+            });
+        }
+
+        // Update progress rings
+        function updateProgressRings() {
+            const rings = document.querySelectorAll('.progress-ring-fill');
+            const values = [78, 64, 65, 62]; // Corresponding to the progress values
+            
+            rings.forEach((ring, index) => {
+                const circumference = 2 * Math.PI * 54;
+                const offset = circumference - (values[index] / 100) * circumference;
+                ring.style.strokeDashoffset = offset;
+            });
+        }
+
+        // Load heatmaps
+        function loadHeatmaps() {
+            // Topic heatmap
+            const topicHeatmap = document.getElementById('topicHeatmap');
+            topicHeatmap.innerHTML = '';
+            
+            state.topics.forEach(topic => {
+                const cell = document.createElement('div');
+                cell.className = 'heatmap-cell';
+                cell.setAttribute('data-value', Math.round(topic.mastery * 100));
+                
+                if (topic.mastery >= 0.8) {
+                    cell.classList.add('strong');
+                } else if (topic.mastery >= 0.6) {
+                    cell.classList.add('medium');
+                } else {
+                    cell.classList.add('weak');
+                }
+                
+                cell.title = `${topic.name}: ${Math.round(topic.mastery * 100)}% mastery`;
+                
+                topicHeatmap.appendChild(cell);
+            });
+            
+            // Dashboard heatmap
+            const dashboardHeatmap = document.querySelector('.heatmap');
+            dashboardHeatmap.innerHTML = '';
+            
+            for (let i = 0; i < 28; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'heatmap-cell';
+                
+                // Randomly set mastery for demo
+                const mastery = Math.random();
+                
+                if (mastery >= 0.8) {
+                    cell.classList.add('strong');
+                } else if (mastery >= 0.6) {
+                    cell.classList.add('medium');
+                } else {
+                    cell.classList.add('weak');
+                }
+                
+                cell.setAttribute('data-value', Math.round(mastery * 100));
+                
+                dashboardHeatmap.appendChild(cell);
+            }
+        }
+
+        // Load AI messages
+        function loadAiMessages() {
+            const aiMessages = document.getElementById('aiMessages');
+            aiMessages.innerHTML = '';
+            
+            state.aiMessages.forEach(msg => {
+                const messageElement = document.createElement('div');
+                messageElement.className = `message ${msg.user === 'ai' ? 'message-ai' : 'message-user'}`;
+                messageElement.textContent = msg.message;
+                
+                aiMessages.appendChild(messageElement);
+            });
+            
+            // Scroll to bottom
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+
+        // Send message to AI
+        function sendMessage() {
+            const input = document.getElementById('aiInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                // Add user message
+                state.aiMessages.push({
+                    user: 'user',
+                    message
+                });
+                
+                // Add AI response
+                const aiResponse = generateAiResponse(message);
+                state.aiMessages.push({
+                    user: 'ai',
+                    message: aiResponse
+                });
+                
+                // Save to localStorage
+                localStorage.setItem('ai_messages', JSON.stringify(state.aiMessages));
+                
+                // Reload messages
+                loadAiMessages();
+                
+                // Clear input
+                input.value = '';
+            }
+        }
+
+        // Generate AI response based on message
+        function generateAiResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('help') || lowerMessage.includes('struggle')) {
+                return "I see you're looking for help. Based on your performance, I recommend focusing on your weaker topics first. Would you like me to create a customized study plan for you?";
+            } else if (lowerMessage.includes('progress') || lowerMessage.includes('how am i doing')) {
+                return "Your overall progress is excellent! You've mastered 78% of the material. Your strongest subjects are Biology and Literature, while you could use more practice in Physics and Calculus.";
+            } else if (lowerMessage.includes('schedule') || lowerMessage.includes('plan')) {
+                return "I've analyzed your learning patterns and suggest studying for 45-minute sessions with 15-minute breaks. Your most productive time appears to be between 2-5 PM. Would you like me to adjust your learning path?";
+            } else if (lowerMessage.includes('difficult') || lowerMessage.includes('hard')) {
+                return "I notice you're finding some concepts challenging. Let me adjust the difficulty level and provide more detailed explanations. Remember, struggling with difficult concepts is a normal part of the learning process!";
+            } else {
+                return "I understand you're asking about your learning journey. As your AI assistant, I can help analyze your progress, suggest improvements, and customize your learning path. How can I assist you specifically?";
+            }
+        }
+
+        // Open topic details
+        function openTopic(topicName) {
+            alert(`Opening ${topicName} details. In a full application, this would show lessons, quizzes, and resources for this topic.`);
+        }
+
+        // Open topic details with mastery
+        function openTopicDetails(topicName, mastery) {
+            alert(`Opening ${topicName} (${Math.round(mastery * 100)}% mastery). In a full application, this would show detailed analytics and learning resources.`);
+        }
+
+        // Refresh AI analysis
+        function refreshAiAnalysis() {
+            // Simulate AI processing
+            const refreshBtn = document.getElementById('refreshAiBtn');
+            const originalText = refreshBtn.innerHTML;
+            refreshBtn.innerHTML = 'Analyzing...';
+            refreshBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Update some random data for demo
+                state.aiBrain.nodes.forEach(node => {
+                    node.strength = Math.min(1, node.strength + (Math.random() * 0.2 - 0.1));
+                });
+                
+                state.topics.forEach(topic => {
+                    topic.mastery = Math.min(1, topic.mastery + (Math.random() * 0.1 - 0.05));
+                });
+                
+                // Re-render visualizations
+                renderAiBrain();
+                loadHeatmaps();
+                updateProgressRings();
+                
+                refreshBtn.innerHTML = originalText;
+                refreshBtn.disabled = false;
+                
+                alert('AI analysis refreshed! Your knowledge graph has been updated based on recent activity.');
+            }, 2000);
+        }
+
+        // Generate new knowledge graph
+        function generateNewGraph() {
+            // Randomize node positions for demo
+            state.knowledgeGraph.nodes.forEach(node => {
+                node.x = Math.random() * 80 + 10;
+                node.y = Math.random() * 80 + 10;
+                node.mastery = Math.random();
+            });
+            
+            renderKnowledgeGraph();
+            alert('New knowledge graph generated!');
+        }
+
+        // Generate new learning path
+        function generateNewPath() {
+            alert('AI is generating a new personalized learning path based on your current progress and goals...');
+            // In a real app, this would call an AI algorithm to create a new path
+        }
+
+        // Download analytics report
+        function downloadAnalytics() {
+            alert('In a real application, this would generate and download a comprehensive PDF report with all your analytics data.');
+        }
+
+        // Boost learning mode
+        function boostLearning() {
+            alert('Activating Boost Learning Mode! AI will intensify focus on your weakest areas and provide additional practice materials.');
+        }
+
+        // Play motivational message
+        function playMotivation() {
+            // Use browser text-to-speech if available
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance();
+                utterance.text = "You're making excellent progress! Keep up the consistent work and you'll master these concepts in no time. Remember, every expert was once a beginner.";
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Your browser doesn't support text-to-speech. Here's your motivational message: You're making excellent progress! Keep up the consistent work.");
+            }
+        }
+
+        // Activate voice tutor
+        function activateVoiceTutor() {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance();
+                utterance.text = "Hello! I'm your AI voice tutor. I can read explanations and provide audio guidance for your learning. What would you like me to explain?";
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Your browser doesn't support text-to-speech. Please use a modern browser like Chrome or Edge for voice features.");
+            }
+        }
+
+        // Show AI settings
+        function showAiSettings() {
+            alert('AI Settings: In a full application, this would open a settings panel to customize AI behavior, difficulty, and personalization options.');
+        }
+
+        // Show a specific page
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the requested page
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            state.currentPage = pageId;
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update active sidebar item
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-page') === pageId) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // Sidebar items
+            document.querySelectorAll('.sidebar-item[data-page]').forEach(item => {
+                item.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // AI Assistant
+            const aiAssistant = document.getElementById('aiAssistant');
+            const aiSendBtn = document.getElementById('aiSendBtn');
+            
+            aiAssistant.addEventListener('click', function(e) {
+                if (!aiAssistant.classList.contains('active')) {
+                    aiAssistant.classList.add('active');
+                    e.stopPropagation();
+                }
+            });
+            
+            // Close AI assistant when clicking outside
+            document.addEventListener('click', function() {
+                if (aiAssistant.classList.contains('active')) {
+                    aiAssistant.classList.remove('active');
+                }
+            });
+            
+            // Prevent closing when clicking inside the AI assistant
+            aiAssistant.querySelector('.ai-chat').addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+            
+            // AI send message
+            aiSendBtn.addEventListener('click', sendMessage);
+            
+            // AI input enter key
+            document.getElementById('aiInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Refresh AI button
+            document.getElementById('refreshAiBtn').addEventListener('click', refreshAiAnalysis);
+            
+            // Generate graph button
+            document.getElementById('generateGraphBtn').addEventListener('click', generateNewGraph);
+            
+            // Generate path button
+            document.getElementById('generatePathBtn').addEventListener('click', generateNewPath);
+            
+            // Download analytics button
+            document.getElementById('downloadAnalyticsBtn').addEventListener('click', downloadAnalytics);
+            
+            // Boost learning button
+            document.getElementById('boostLearningBtn').addEventListener('click', boostLearning);
+            
+            // Play motivation button
+            document.getElementById('playMotivationBtn').addEventListener('click', playMotivation);
+            
+            // Voice tutor button
+            document.getElementById('voiceTutorBtn').addEventListener('click', activateVoiceTutor);
+            
+            // AI settings button
+            document.getElementById('aiSettingsBtn').addEventListener('click', showAiSettings);
+            
+            // Download report button
+            document.getElementById('downloadReportBtn').addEventListener('click', function() {
+                alert('In a real application, this would generate a comprehensive AI report with predictions, analysis, and recommendations.');
+            });
+        }
+
+        // Initialize the app when the DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
